@@ -1,0 +1,29 @@
+name: Neuro Lakehouse CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  lint-and-compile:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install linter and dbt
+        run: pip install ruff dbt-core dbt-snowflake
+
+      - name: Lint Python scripts and Streamlit dashboard
+        run: ruff check scripts/ dashboard/ dags/ --ignore E501
+
+      - name: Validate dbt model compilation
+        working-directory: dbt_project
+        run: dbt parse --profiles-dir .

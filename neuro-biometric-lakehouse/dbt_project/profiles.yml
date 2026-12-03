@@ -1,0 +1,13 @@
+dbt_project:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT', 'dummy_account') }}"
+      user: "{{ env_var('SNOWFLAKE_USER', 'dummy_user') }}"
+      password: "{{ env_var('SNOWFLAKE_PASSWORD', 'dummy_password') }}"
+      role: ACCOUNTADMIN
+      database: NEURO_CAPSTONE_DB
+      warehouse: COMPUTE_WH
+      schema: GOLD
+      threads: 4

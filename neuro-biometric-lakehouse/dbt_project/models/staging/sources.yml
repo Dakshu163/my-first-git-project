@@ -1,0 +1,12 @@
+version: 2
+
+sources:
+  - name: bronze_neuro
+    database: NEURO_CAPSTONE_DB
+    schema: BRONZE
+    tables:
+      - name: raw_eeg_epochs
+        loaded_at_field: ingested_at
+        freshness:
+          warn_after: {count: 24, period: hour}
+          error_after: {count: 48, period: hour}

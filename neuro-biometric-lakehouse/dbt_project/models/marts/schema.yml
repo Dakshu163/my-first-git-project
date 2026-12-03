@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: dim_subjects
+    columns:
+      - name: subject_id
+        tests:
+          - unique
+          - not_null
+      - name: age_group
+        tests:
+          - accepted_values:
+              values: ['18-29', '30-44', '45-59', '60+']
+
+  - name: dim_brain_states
+    columns:
+      - name: brain_state_id
+        tests:
+          - unique
+          - not_null
+      - name: state_code
+        tests:
+          - unique
+          - not_null
+
+  - name: fct_eeg_sessions
+    columns:
+      - name: eeg_epoch_id
+        tests:
+          - unique
+          - not_null
+      - name: subject_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_subjects')
+              field: subject_id
+      - name: brain_state_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_brain_states')
+              field: brain_state_id
+      - name: beta_power_uv2
+        tests:
+          - not_null
+
+  - name: quarantine_eeg_anomalies
+    columns:
+      - name: quarantine_id
+        tests:
+          - unique
+          - not_null
+      - name: failure_reason
+        tests:
+          - not_null

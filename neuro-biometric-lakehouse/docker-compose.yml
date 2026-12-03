@@ -1,0 +1,24 @@
+services:
+  airflow-standalone:
+    build:
+      context: .
+      dockerfile: Dockerfile.airflow
+    container_name: neuro_airflow_local
+    environment:
+      AIRFLOW__CORE__EXECUTOR: SequentialExecutor
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__WEBSERVER__SECRET_KEY: "neuro_capstone_secret_key"
+      AIRFLOW_UID: "50000"
+      SNOWFLAKE_ACCOUNT: "${SNOWFLAKE_ACCOUNT}"
+      SNOWFLAKE_USER: "${SNOWFLAKE_USER}"
+      SNOWFLAKE_PASSWORD: "${SNOWFLAKE_PASSWORD}"
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./scripts:/opt/airflow/neuro-biometric-lakehouse/scripts
+      - ./dbt_project:/opt/airflow/neuro-biometric-lakehouse/dbt_project
+    ports:
+      - "8080:8080"
+    command: >
+      bash -c "airflow db migrate &&
+      airflow users create --username admin --password admin --firstname Dakshu --lastname Admin --role Admin --email admin@example.com || true &&
+      airflow standalone"
